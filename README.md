@@ -73,10 +73,11 @@ oracle covering BENC, SCH, VAL, RT, and OP conformance vectors through Effect Sc
 and the deterministic runtime harness. Host also provides a validated World policy editor API with authority previews, and the docs
 repository now includes the Midnight Auction World fixture with initial auction conformance tests.
 Clients now also include a browser demo (web-target WASM, SVG scene and a visual role/grant policy
-editor), adapters include a deterministic metered WASM step engine plus WAT and Rust binary fuel
-instrumentation for compiled WASM modules, and auction conformance covers low bids, sold lots,
-anti-sniping, declined payments, membership changes and public-lens redaction. Still open:
-remaining auction vectors and client UI polish.
+editor with recent-events log, snapshot inspector and responsive styling), adapters include a
+deterministic metered WASM step engine plus WAT and Rust binary fuel instrumentation for compiled
+WASM modules, and auction conformance AU-1..AU-11 covers bidding increments, closed lots,
+anti-sniping, role/member grants, payment completion/decline/abort and public-lens redaction.
+Still open: formal ratification.
 
 ## Conventions
 
