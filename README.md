@@ -53,8 +53,9 @@ Dependencies point up only. No layer reaches past its neighbour.
 
 The design is complete enough to implement against. Implementation has started in
 [`blockieslabs/core`](https://github.com/blockieslabs/core) with Rust crates for BTS type
-expressions, BENC canonical encoding, validation, template operations, a deterministic transaction
-engine and a conformance runner;
+expressions, BENC canonical encoding, schema-shape validation, invariant/authority validation,
+template operations, a deterministic transaction engine, a handle-based WASM boundary and a
+conformance runner;
 the docs repository carries a TypeScript + Effect reference oracle in `conformance/`.
 
 - **71 decisions**, recorded and cross-checked for consistency.
@@ -69,8 +70,8 @@ the docs repository carries a TypeScript + Effect reference oracle in `conforman
 Normative drafts now cover value types (BTS), value stabilisation (BVS), effects (BFX), the wire
 protocol (BPR), and canonical encoding (BENC), with an executable TypeScript + Effect reference
 oracle covering BENC, SCH, VAL, RT, and OP conformance vectors through Effect Schema, strict JSON
-and the deterministic runtime harness. Still open: the WASM binding and schema-shape pass, real
-JS/WASM adapter modules, auction-specific fixtures, and a World policy editor.
+and the deterministic runtime harness. Still open: real JS/WASM adapter modules, A3 host/session,
+auction-specific fixtures, and a World policy editor.
 
 ## Conventions
 
