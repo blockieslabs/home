@@ -70,9 +70,10 @@ the docs repository carries a TypeScript + Effect reference oracle in `conforman
 Normative drafts now cover value types (BTS), value stabilisation (BVS), effects (BFX), the wire
 protocol (BPR), and canonical encoding (BENC), with an executable TypeScript + Effect reference
 oracle covering BENC, SCH, VAL, RT, and OP conformance vectors through Effect Schema, strict JSON
-and the deterministic runtime harness. Host also provides a validated World policy editor API with authority previews. Still open:
-richer clients/web UI, real WASM adapter modules, auction-specific fixtures, and a visual policy
-editor.
+and the deterministic runtime harness. Host also provides a validated World policy editor API with authority previews, and the docs
+repository now includes the Midnight Auction World fixture with initial auction conformance tests.
+Still open: richer clients/web UI, real WASM adapter modules, remaining auction vectors, and a
+visual policy editor.
 
 ## Conventions
 
