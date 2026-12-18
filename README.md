@@ -23,13 +23,13 @@ whole architecture in plain language, with diagrams and a glossary.
 
 | Repository | What it is | Status |
 |---|---|---|
-| [docs](https://github.com/blockieslabs/docs) | Architecture record: decisions, specifications, traces, schema, field guide | **active** |
+| [docs](https://github.com/blockieslabs/docs) | Architecture record: decisions, specifications, traces, schema, field guide | **ratified** |
 | `spec` | Normative protocol text and JSON Schemas, split out of `docs` | planned |
-| `core` | Document model, validator, transaction engine (Rust, WASM-capable) | planned |
-| `adapters` | Script engines, effect executor, simulation services | planned |
-| `host` | Session loop, persistence, views, grants | planned |
-| `render` | Renderers and Type renderer packages | planned |
-| `clients` | CLI, TUI, web, native desktop, mobile | planned |
+| [core](https://github.com/blockieslabs/core) | Document model, validator, transaction engine (Rust, WASM-capable) | **active** |
+| [adapters](https://github.com/blockieslabs/adapters) | Script engines, effect executor, fuel instrumentation | **active** |
+| [host](https://github.com/blockieslabs/host) | Session loop, persistence, views, grants | **active** |
+| [render](https://github.com/blockieslabs/render) | Renderers and Type renderer packages | **active** |
+| [clients](https://github.com/blockieslabs/clients) | CLI, TUI, web, native desktop, mobile | **active** |
 | `operators` | Agent adapters, package sources | planned |
 
 One repository per architecture level. A level gets a repository when it has something to build,
@@ -51,33 +51,30 @@ Dependencies point up only. No layer reaches past its neighbour.
 
 ## What exists today
 
-The design is complete enough to implement against. Implementation has started in
-[`blockieslabs/core`](https://github.com/blockieslabs/core) with Rust crates for BTS type
-expressions, BENC canonical encoding, schema-shape validation, invariant/authority validation,
-template operations, a deterministic transaction engine, a handle-based WASM boundary and a
-conformance runner;
-the docs repository carries a TypeScript + Effect reference oracle in `conformance/`.
+The 0.x protocol is **ratified** (decision 0016, 2026-12-18): eight specifications (BCM, BPS,
+BCS, BTS, BVS, BFX, BPR, BENC), 262 requirement definitions, and 72 decisions, evidenced in the
+`docs` review 0004 and guarded by conformance vectors.
 
-- **71 decisions**, recorded and cross-checked for consistency.
-- **Eight specification drafts** — core model, process, composite, value types, value stabilisation,
-  effects, protocol, canonical encoding — with numbered requirements so they can be cited.
-- **Four execution traces** that the specifications were derived from and are tested against.
-- **A JSON Schema** with 29 conformance vectors, validated against a complete example World.
-- **A performance analysis** with 120 findings across A0–A6, each with the technique that
-  removes the cost without changing a trace.
-- **A field guide** in HTML for learning the model.
+- **A1 core** (`blockieslabs/core`): Rust crates for BTS value types, BENC canonical encoding,
+  schema and world validation, template operations, deterministic transaction engine,
+  handle-based WASM boundary, and conformance runner — 35 tests passing.
+- **A2 adapters** (`blockieslabs/adapters`): Effect Schema step ABI, QuickJS sandbox runner,
+  deterministic metered WASM step engine, post-commit effect executor, and WAT + Rust binary fuel
+  instrumentation for compiled WASM modules — 30 Vitest + 4 Rust tests passing.
+- **A3 host** (`blockieslabs/host`): single-writer Effect loop, atomic memory/SQLite stores,
+  view/grant filtering and public-lens redaction, startup effect recovery, `WasmCorePort`, and a
+  validated policy editor API — 19 tests passing.
+- **A4 render** (`blockieslabs/render`): read-only renderer contract, digest-pinned registry,
+  scene composition, SVG preview — 6 tests passing.
+- **A5 clients** (`blockieslabs/clients`): runnable CLI demo and responsive Vite browser demo
+  over web-target WASM with renderers, event log, snapshot inspector, and visual role/grant
+  policy editor — 6 tests passing plus a passing web build.
+- **A0 docs** (`blockieslabs/docs`): decisions, ratified specifications, traces, JSON Schema,
+  fixtures, field guide, and a 178-test TypeScript + Effect conformance oracle covering BENC,
+  schema, validator, runtime, template operations, and auction vectors AU-1..AU-11.
 
-Normative drafts now cover value types (BTS), value stabilisation (BVS), effects (BFX), the wire
-protocol (BPR), and canonical encoding (BENC), with an executable TypeScript + Effect reference
-oracle covering BENC, SCH, VAL, RT, and OP conformance vectors through Effect Schema, strict JSON
-and the deterministic runtime harness. Host also provides a validated World policy editor API with authority previews, and the docs
-repository now includes the Midnight Auction World fixture with initial auction conformance tests.
-Clients now also include a browser demo (web-target WASM, SVG scene and a visual role/grant policy
-editor with recent-events log, snapshot inspector and responsive styling), adapters include a
-deterministic metered WASM step engine plus WAT and Rust binary fuel instrumentation for compiled
-WASM modules, and auction conformance AU-1..AU-11 covers bidding increments, closed lots,
-anti-sniping, role/member grants, payment completion/decline/abort and public-lens redaction.
-Still open: formal ratification.
+The planned `spec` repository split and A6 `operators` adapters are future work; the shipped stack
+and field guide already run end to end.
 
 ## Conventions
 
