@@ -72,8 +72,8 @@ protocol (BPR), and canonical encoding (BENC), with an executable TypeScript + E
 oracle covering BENC, SCH, VAL, RT, and OP conformance vectors through Effect Schema, strict JSON
 and the deterministic runtime harness. Host also provides a validated World policy editor API with authority previews, and the docs
 repository now includes the Midnight Auction World fixture with initial auction conformance tests.
-Still open: richer clients/web UI, real WASM adapter modules, remaining auction vectors, and a
-visual policy editor.
+Clients now also include a browser demo (web-target WASM, SVG scene, policy editing panel). Still
+open: real WASM adapter modules, remaining auction vectors, and a richer visual policy editor.
 
 ## Conventions
 
