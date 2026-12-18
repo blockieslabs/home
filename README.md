@@ -51,19 +51,22 @@ Dependencies point up only. No layer reaches past its neighbour.
 
 ## What exists today
 
-The design is complete enough to implement against. There is no code yet.
+The design is complete enough to implement against. There is no implementation code yet; the docs
+repository carries reference conformance harnesses in `scripts/`.
 
-- **47 decisions**, recorded and cross-checked for consistency.
-- **Three specifications** — core model, process, composite — with numbered requirements
-  (`C-n`, `P-n`, `S-n`) so they can be cited.
+- **71 decisions**, recorded and cross-checked for consistency.
+- **Eight specification drafts** — core model, process, composite, value types, value stabilisation,
+  effects, protocol, canonical encoding — with numbered requirements so they can be cited.
 - **Four execution traces** that the specifications were derived from and are tested against.
 - **A JSON Schema** with 29 conformance vectors, validated against a complete example World.
 - **A performance analysis** with 120 findings across A0–A6, each with the technique that
   removes the cost without changing a trace.
 - **A field guide** in HTML for learning the model.
 
-Three things are deliberately still open: the effects protocol, the canonical encoding used for
-digests, and a World policy editor.
+Normative drafts now cover value types (BTS), value stabilisation (BVS), effects (BFX), the wire
+protocol (BPR), and canonical encoding (BENC), with executable reference validator, runtime, and
+template-operation harness checks for VAL-*, RT-*, and OP-* conformance vectors. Still open: real
+JS/WASM adapter modules, auction-specific fixtures, and a World policy editor.
 
 ## Conventions
 
