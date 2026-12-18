@@ -51,8 +51,10 @@ Dependencies point up only. No layer reaches past its neighbour.
 
 ## What exists today
 
-The design is complete enough to implement against. There is no implementation code yet; the docs
-repository carries reference conformance harnesses in `scripts/`.
+The design is complete enough to implement against. Implementation has started in
+[`blockieslabs/core`](https://github.com/blockieslabs/core) with Rust crates for BTS type
+expressions, BENC canonical encoding and a conformance runner; the docs repository carries a
+TypeScript + Effect reference oracle in `conformance/`.
 
 - **71 decisions**, recorded and cross-checked for consistency.
 - **Eight specification drafts** — core model, process, composite, value types, value stabilisation,
@@ -64,9 +66,11 @@ repository carries reference conformance harnesses in `scripts/`.
 - **A field guide** in HTML for learning the model.
 
 Normative drafts now cover value types (BTS), value stabilisation (BVS), effects (BFX), the wire
-protocol (BPR), and canonical encoding (BENC), with executable reference validator, runtime, and
-template-operation harness checks for VAL-*, RT-*, and OP-* conformance vectors. Still open: real
-JS/WASM adapter modules, auction-specific fixtures, and a World policy editor.
+protocol (BPR), and canonical encoding (BENC), with an executable TypeScript + Effect reference
+oracle covering BENC, SCH, VAL, RT, and OP conformance vectors through Effect Schema, strict JSON
+and the deterministic runtime harness. Still open: the rest of the A1 core (validator, operations,
+transaction engine, WASM binding), real JS/WASM adapter modules, auction-specific fixtures, and a
+World policy editor.
 
 ## Conventions
 

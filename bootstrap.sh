@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ORG="blockieslabs"
-REPOS=(docs)
+REPOS=(docs core)
 
 cd "$(dirname "$0")/.."
 
