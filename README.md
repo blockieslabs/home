@@ -57,7 +57,7 @@ BCS, BTS, BVS, BFX, BPR, BENC), 262 requirement definitions, and 72 decisions, e
 
 - **A1 core** (`blockieslabs/core`): Rust crates for BTS value types, BENC canonical encoding,
   schema and world validation, template operations, deterministic transaction engine,
-  handle-based WASM boundary, and conformance runner — 35 tests passing.
+  handle-based WASM boundary, and conformance runner — 36 tests passing.
 - **A2 adapters** (`blockieslabs/adapters`): Effect Schema step ABI, QuickJS sandbox runner,
   deterministic metered WASM step engine, post-commit effect executor, and WAT + Rust binary fuel
   instrumentation for compiled WASM modules — 30 Vitest + 4 Rust tests passing.
@@ -66,9 +66,10 @@ BCS, BTS, BVS, BFX, BPR, BENC), 262 requirement definitions, and 72 decisions, e
   validated policy editor API — 19 tests passing.
 - **A4 render** (`blockieslabs/render`): read-only renderer contract, digest-pinned registry,
   scene composition, SVG preview — 6 tests passing.
-- **A5 clients** (`blockieslabs/clients`): runnable CLI demo and responsive Vite browser demo
-  over web-target WASM with renderers, event log, snapshot inspector, and visual role/grant
-  policy editor — 6 tests passing plus a passing web build.
+- **A5 clients** (`blockieslabs/clients`): runnable CLI demo and responsive Vite browser
+  Midnight Auction demo over web-target WASM with auction step callbacks, effect outbox
+  approve/decline/resend flow, public/operator lens projection, event log, snapshot inspector, and
+  visual role/grant policy editor — 11 tests passing plus a passing web build.
 - **A0 docs** (`blockieslabs/docs`): decisions, ratified specifications, traces, JSON Schema,
   fixtures, field guide, and a 178-test TypeScript + Effect conformance oracle covering BENC,
   schema, validator, runtime, template operations, and auction vectors AU-1..AU-11.
